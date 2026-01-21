@@ -25,6 +25,7 @@
 # **************************************************************************
 
 import pwem
+from pyworkflow import SPA, FLEXIBILITY
 from .constants import *
 from os.path import join
 import subprocess
@@ -39,6 +40,7 @@ class Plugin(pwem.Plugin):
     _pathVars = [GMCONVERT_DIC['home']]
     _supportedVersions = [LATEST]
     _gmconvertName = GMCONVERT_DIC['name'] + '-' + GMCONVERT_DIC['version']
+    _processingField = [SPA, FLEXIBILITY]
 
     @classmethod
     def _defineVariables(cls):
