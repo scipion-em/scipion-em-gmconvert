@@ -38,6 +38,59 @@ class GMConvertVolume(Protocol):
     """
     This protocol will convert a volume to a Gaussian mixture model
     """
+    """
+    The GMConvertVolume class implements a protocol dedicated to the
+    conversion of three-dimensional EM density volumes into Gaussian
+    Mixture Model representations using the gmconvert framework. The
+    protocol is designed to approximate volumetric density maps through a
+    set of Gaussian components, enabling simplified structural
+    representations suitable for comparison, fitting, and low-resolution
+    structural analysis within cryo-EM workflows.
+
+    The protocol operates by receiving an input EM volume together with a
+    set of parameters controlling the Gaussian approximation process. Users
+    can define a density threshold used for volume segmentation and specify
+    the number of Gaussian components that will represent the input map.
+    These parameters allow adjustment of the balance between structural
+    detail and computational simplicity. The protocol also supports the
+    generation of an optional output map in addition to the Gaussian
+    Mixture Model representation.
+
+    During execution, the protocol constructs the corresponding gmconvert
+    command for volume-to-GMM transformation and launches the external
+    conversion process through the gmconvert plugin interface. The generated
+    Gaussian representation captures the global spatial distribution of the
+    experimental density while reducing the complexity of the original
+    volume into a compact mathematical model.
+
+    The implementation includes validation and execution monitoring
+    mechanisms to ensure robust processing. Protocol logs are inspected to
+    confirm successful completion of the gmconvert execution, and error
+    messages produced during processing are detected and propagated through
+    Scipion logging mechanisms. This improves workflow reliability and
+    facilitates troubleshooting during automated structural analyses.
+
+    After processing, the protocol creates an EMFile output object
+    containing the generated Gaussian Mixture Model representation. When
+    requested, an additional output density map can also be produced. These
+    outputs can subsequently be integrated into downstream cryo-EM
+    protocols, Gaussian-based fitting workflows, structural comparison
+    procedures, or low-resolution interpretation analyses.
+
+    From a biological and computational perspective, representing EM volumes
+    as Gaussian Mixture Models provides a compact approximation of complex
+    density distributions while preserving their overall structural
+    organization. This approach is particularly useful for accelerating map
+    comparison tasks, enabling flexible fitting strategies, and supporting
+    multi-scale structural modeling workflows.
+
+    Overall, GMConvertVolume provides an integrated framework for converting
+    EM density maps into Gaussian Mixture Model representations, combining
+    automated gmconvert execution, configurable Gaussian approximation,
+    threshold-based segmentation, execution validation, and compatibility
+    with broader cryo-EM and structural biology analysis pipelines.
+    """
+
     _label = 'gmconvert volume'
 
     # -------------------------- DEFINE param functions ----------------------

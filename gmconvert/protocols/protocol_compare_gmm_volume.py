@@ -40,6 +40,53 @@ class GMConvertCompareVolume(Protocol):
     """
     This protocol will convert a volume to a Gaussian mixture model
     """
+    """
+    The GMConvertCompareVolume class implements a protocol dedicated to the
+    comparison of three-dimensional EM volumes against Gaussian Mixture
+    Model representations using the gmconvert framework. The protocol is
+    designed to evaluate the similarity between an experimental density map
+    and a Gaussian-based structural representation, enabling quantitative
+    comparison and transformation of volumetric data within cryo-EM
+    workflows.
+
+    The protocol operates by receiving an input EM volume together with a
+    Gaussian Mixture Model that can be provided either as a direct file path
+    or as a pointer to an existing object within the project environment.
+    This flexibility allows the protocol to integrate naturally into both
+    standalone analyses and larger Scipion processing pipelines. Users can
+    also define a density threshold parameter that controls volume
+    thresholding during the comparison procedure, as well as specify the
+    name of the generated output map.
+
+    During execution, the protocol constructs the required gmconvert command
+    for volume-to-GMM comparison and launches the external gmconvert tool
+    through the corresponding plugin interface. The execution process
+    compares the experimental map against the Gaussian representation and
+    generates a transformed output volume reflecting the comparison result.
+    The implementation also includes validation and error-management logic
+    to ensure that missing GMM files or execution failures are detected and
+    reported correctly through protocol logs.
+
+    After processing, the protocol creates an output volume object using the
+    generated map while preserving the sampling rate information from the
+    original input volume. This ensures compatibility with downstream cryo-EM
+    analysis workflows, visualization procedures, and structural
+    interpretation tasks.
+
+    From a biological and structural perspective, the protocol is useful for
+    assessing the agreement between volumetric experimental data and
+    simplified Gaussian representations of molecular structures. Such
+    comparisons can support model validation, low-resolution structural
+    analysis, map interpretation, and the integration of Gaussian-based
+    representations into broader structural biology pipelines.
+
+    Overall, GMConvertCompareVolume provides a streamlined framework for EM
+    volume and Gaussian Mixture Model comparison, combining flexible input
+    management, automated gmconvert execution, threshold-based processing,
+    and generation of compatible volumetric outputs within a unified
+    Scipion-oriented workflow.
+    """
+
     _label = 'gmconvert compare volume'
 
     IMPORT_FROM_FILES = 0
